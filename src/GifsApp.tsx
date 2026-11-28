@@ -16,7 +16,22 @@ export const GifsApp = () => {
     }
 
     const handleSearch = (query: string) => {
-        console.log({ query });
+        // query = query.replace(/\s/g, "").toLocaleLowerCase();
+        query = query.trim().toLocaleLowerCase();
+        // if (query != "" && !prevSearches.find((search) => search.toLocaleLowerCase() === query)) {
+        //     console.log({ query });
+        //     if (prevSearches.length >= 8) {
+        //         prevSearches.pop();
+
+        //     } else {
+        //         setPrevSearches([query, ...prevSearches]);
+        //     }
+        // }
+        if (query.length === 0) return;
+        if (prevSearches.includes(query)) return;
+
+        setPrevSearches([query, ...prevSearches].splice(0, 7));
+
     }
 
     return (
