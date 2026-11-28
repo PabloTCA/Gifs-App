@@ -1,42 +1,25 @@
-import React from 'react'
 import { mockGifs } from './mock-data/gifs.mock';
+import { CustomHeader } from './shared/components/CustomHeader';
+import { SearchBar } from './shared/components/SearchBar';
+import { PreviousSearches } from './gifs/components/PreviousSearches';
+import { GifList } from './gifs/components/GifList';
+
+const prevSearches = ['Anime', 'Games', 'Funny'];
 
 export const GifsApp = () => {
     return (
         <>
             {/* Header */}
-            <div className="content-center">
-                <h1>Gif searcher</h1>
-                <p>Look for a gif and share it!</p>
-            </div>
+            <CustomHeader title="Gifs Searcher!" description='Look for a perfect gif and share it!' />
+
             {/* Search */}
-            <div className="search-container">
-                <input type='text' placeholder='Search for Gifs' />
-                <button>Search</button>
-            </div>
+            <SearchBar type='text' buttonName='Search' customPlaceholder='Search for a gif' />
 
             {/* Previous Searches */}
-            <div className="previous-searches">
-                <h2>Last Searches</h2>
-                <ul className="previous-searches-list">
-                    <li>Angry</li>
-                    <li>Anime</li>
-                    <li>Funny</li>
-                </ul>
-            </div>
+            <PreviousSearches title='Last Searches' lastSearches={prevSearches} />
 
             {/* Gifs */}
-            <div className='gifs-container'>
-                {mockGifs.map((gif) => (
-                    <div key={gif.id} className='gif-card'>
-                        <img src={gif.url} alt={gif.title} />
-                        <h3>{gif.title}</h3>
-                        <p>
-                            {gif.width}x{gif.height} (1.5mb)
-                        </p>
-                    </div>
-                ))}
-            </div>
+            <GifList gifs={mockGifs} />
         </>
     )
 }
