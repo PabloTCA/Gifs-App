@@ -1,10 +1,11 @@
-import { type Gif } from "../../mock-data/gifs.mock"
+import type { FC } from "react";
+import type { Gif } from "../../mock-data/gifs.mock"
 
 interface Props {
     gifs?: Gif[];
 }
 
-export const GifList = ({ gifs }: Props) => {
+export const GifList: FC<Props> = ({ gifs }: Props) => {
     return (
         <div className='gifs-container'>
             {gifs?.map((gif) => (
