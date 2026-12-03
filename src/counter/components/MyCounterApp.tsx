@@ -1,16 +1,8 @@
-import { useState } from 'react';
-const MyCounterApp = () => {
-    const [counter, setCounter] = useState(5)
+import { useCounter } from "../hooks/useCounter"
 
-    const handleAdd = () => {
-        setCounter(counter + 1);
-    }
-    const handleSubtract = () => {
-        setCounter((prevState) => prevState - 1)
-    }
-    const handleReset = () => {
-        setCounter(5);
-    }
+const MyCounterApp = () => {
+
+    const { counter, handleAdd, handleReset, handleSubtract } = useCounter(5);
 
 
     return (
