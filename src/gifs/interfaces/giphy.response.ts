@@ -63,20 +63,12 @@ export interface FixedHeight {
     hash?: string;
 }
 
-export enum Rating {
-    G = "g",
-    PG = "pg",
-    PG13 = "pg-13",
-    R = "r"
-}
+export type Rating = 'G' | 'PG' | 'PG13' | 'R';
 
-export enum TrendingDatetimeEnum {
-    The00000000000000 = "0000-00-00 00:00:00",
-}
+export type TrendingDatetimeEnum = "0000-00-00 00:00:00";
 
-export enum Type {
-    GIF = "gif",
-}
+
+export type Type = 'GIF';
 
 export interface User {
     avatar_url: string;
